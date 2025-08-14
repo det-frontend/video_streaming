@@ -1,0 +1,802 @@
+[
+  {
+    "voucher_id": "VCH2025-000001",
+    "cashier": "Carol Davis",
+    "camera_id": 3,
+    "open_time": "2025-07-21T18:59:00.000Z",
+    "close_time": "2025-07-21T19:01:33.000Z",
+    "amount": 237.16
+  },
+  {
+    "voucher_id": "VCH2025-000002",
+    "cashier": "David Wilson",
+    "camera_id": 1,
+    "open_time": "2025-08-02T15:30:00.000Z",
+    "close_time": "2025-08-02T15:33:16.000Z",
+    "amount": 315.14
+  },
+  {
+    "voucher_id": "VCH2025-000003",
+    "cashier": "Carol Davis",
+    "camera_id": 2,
+    "open_time": "2025-08-01T12:01:00.000Z",
+    "close_time": "2025-08-01T12:05:50.000Z",
+    "amount": 462.43
+  },
+  {
+    "voucher_id": "VCH2025-000004",
+    "cashier": "Alice Johnson",
+    "camera_id": 2,
+    "open_time": "2025-07-28T09:07:00.000Z",
+    "close_time": "2025-07-28T09:11:39.000Z",
+    "amount": 354.83
+  },
+  {
+    "voucher_id": "VCH2025-000005",
+    "cashier": "Alice Johnson",
+    "camera_id": 4,
+    "open_time": "2025-07-26T06:23:00.000Z",
+    "close_time": "2025-07-26T06:26:30.000Z",
+    "amount": 273.56
+  },
+  {
+    "voucher_id": "VCH2025-000006",
+    "cashier": "David Wilson",
+    "camera_id": 3,
+    "open_time": "2025-07-31T00:54:00.000Z",
+    "close_time": "2025-07-31T00:57:15.000Z",
+    "amount": 122.63
+  },
+  {
+    "voucher_id": "VCH2025-000007",
+    "cashier": "Carol Davis",
+    "camera_id": 2,
+    "open_time": "2025-08-13T15:58:00.000Z",
+    "close_time": "2025-08-13T16:02:04.000Z",
+    "amount": 224.4
+  },
+  {
+    "voucher_id": "VCH2025-000008",
+    "cashier": "Alice Johnson",
+    "camera_id": 5,
+    "open_time": "2025-07-17T02:12:00.000Z",
+    "close_time": "2025-07-17T02:15:29.000Z",
+    "amount": 75.61
+  },
+  {
+    "voucher_id": "VCH2025-000009",
+    "cashier": "Alice Johnson",
+    "camera_id": 4,
+    "open_time": "2025-08-06T00:11:00.000Z",
+    "close_time": "2025-08-06T00:14:55.000Z",
+    "amount": 321.19
+  },
+  {
+    "voucher_id": "VCH2025-000010",
+    "cashier": "Frank Miller",
+    "camera_id": 1,
+    "open_time": "2025-08-01T00:26:00.000Z",
+    "close_time": "2025-08-01T00:27:52.000Z",
+    "amount": 465.1
+  },
+  {
+    "voucher_id": "VCH2025-000011",
+    "cashier": "Eva Brown",
+    "camera_id": 2,
+    "open_time": "2025-07-26T03:27:00.000Z",
+    "close_time": "2025-07-26T03:29:44.000Z",
+    "amount": 352.9
+  },
+  {
+    "voucher_id": "VCH2025-000012",
+    "cashier": "Bob Smith",
+    "camera_id": 5,
+    "open_time": "2025-08-06T20:30:00.000Z",
+    "close_time": "2025-08-06T20:31:49.000Z",
+    "amount": 385.31
+  },
+  {
+    "voucher_id": "VCH2025-000013",
+    "cashier": "Alice Johnson",
+    "camera_id": 4,
+    "open_time": "2025-07-31T11:26:00.000Z",
+    "close_time": "2025-07-31T11:28:41.000Z",
+    "amount": 330.41
+  },
+  {
+    "voucher_id": "VCH2025-000014",
+    "cashier": "David Wilson",
+    "camera_id": 3,
+    "open_time": "2025-07-23T06:19:00.000Z",
+    "close_time": "2025-07-23T06:19:30.000Z",
+    "amount": 173.99
+  },
+  {
+    "voucher_id": "VCH2025-000015",
+    "cashier": "David Wilson",
+    "camera_id": 2,
+    "open_time": "2025-08-05T11:26:00.000Z",
+    "close_time": "2025-08-05T11:30:56.000Z",
+    "amount": 136.72
+  },
+  {
+    "voucher_id": "VCH2025-000016",
+    "cashier": "Carol Davis",
+    "camera_id": 1,
+    "open_time": "2025-07-22T08:49:00.000Z",
+    "close_time": "2025-07-22T08:53:23.000Z",
+    "amount": 353.33
+  },
+  {
+    "voucher_id": "VCH2025-000017",
+    "cashier": "David Wilson",
+    "camera_id": 2,
+    "open_time": "2025-07-28T19:22:00.000Z",
+    "close_time": "2025-07-28T19:25:30.000Z",
+    "amount": 30.75
+  },
+  {
+    "voucher_id": "VCH2025-000018",
+    "cashier": "Alice Johnson",
+    "camera_id": 3,
+    "open_time": "2025-08-04T20:41:00.000Z",
+    "close_time": "2025-08-04T20:45:25.000Z",
+    "amount": 190.06
+  },
+  {
+    "voucher_id": "VCH2025-000019",
+    "cashier": "Bob Smith",
+    "camera_id": 4,
+    "open_time": "2025-08-11T14:23:00.000Z",
+    "close_time": "2025-08-11T14:27:19.000Z",
+    "amount": 218.83
+  },
+  {
+    "voucher_id": "VCH2025-000020",
+    "cashier": "Alice Johnson",
+    "camera_id": 4,
+    "open_time": "2025-08-02T02:00:00.000Z",
+    "close_time": "2025-08-02T02:04:15.000Z",
+    "amount": 126.7
+  },
+  {
+    "voucher_id": "VCH2025-000021",
+    "cashier": "Bob Smith",
+    "camera_id": 3,
+    "open_time": "2025-08-12T14:05:00.000Z",
+    "close_time": "2025-08-12T14:06:38.000Z",
+    "amount": 465.48
+  },
+  {
+    "voucher_id": "VCH2025-000022",
+    "cashier": "David Wilson",
+    "camera_id": 2,
+    "open_time": "2025-07-20T18:43:00.000Z",
+    "close_time": "2025-07-20T18:43:52.000Z",
+    "amount": 36.11
+  },
+  {
+    "voucher_id": "VCH2025-000023",
+    "cashier": "Alice Johnson",
+    "camera_id": 2,
+    "open_time": "2025-07-25T01:40:00.000Z",
+    "close_time": "2025-07-25T01:44:19.000Z",
+    "amount": 93.32
+  },
+  {
+    "voucher_id": "VCH2025-000024",
+    "cashier": "Eva Brown",
+    "camera_id": 1,
+    "open_time": "2025-07-31T07:44:00.000Z",
+    "close_time": "2025-07-31T07:46:52.000Z",
+    "amount": 470.68
+  },
+  {
+    "voucher_id": "VCH2025-000025",
+    "cashier": "Carol Davis",
+    "camera_id": 1,
+    "open_time": "2025-08-09T23:17:00.000Z",
+    "close_time": "2025-08-09T23:18:30.000Z",
+    "amount": 20.83
+  },
+  {
+    "voucher_id": "VCH2025-000026",
+    "cashier": "Alice Johnson",
+    "camera_id": 4,
+    "open_time": "2025-08-03T11:40:00.000Z",
+    "close_time": "2025-08-03T11:41:12.000Z",
+    "amount": 258.92
+  },
+  {
+    "voucher_id": "VCH2025-000027",
+    "cashier": "Eva Brown",
+    "camera_id": 5,
+    "open_time": "2025-07-31T08:49:00.000Z",
+    "close_time": "2025-07-31T08:53:00.000Z",
+    "amount": 65.24
+  },
+  {
+    "voucher_id": "VCH2025-000028",
+    "cashier": "David Wilson",
+    "camera_id": 5,
+    "open_time": "2025-08-10T03:31:00.000Z",
+    "close_time": "2025-08-10T03:34:31.000Z",
+    "amount": 246.27
+  },
+  {
+    "voucher_id": "VCH2025-000029",
+    "cashier": "Carol Davis",
+    "camera_id": 2,
+    "open_time": "2025-08-11T09:56:00.000Z",
+    "close_time": "2025-08-11T09:58:33.000Z",
+    "amount": 450.1
+  },
+  {
+    "voucher_id": "VCH2025-000030",
+    "cashier": "Carol Davis",
+    "camera_id": 3,
+    "open_time": "2025-07-26T16:47:00.000Z",
+    "close_time": "2025-07-26T16:50:21.000Z",
+    "amount": 471.77
+  },
+  {
+    "voucher_id": "VCH2025-000031",
+    "cashier": "Alice Johnson",
+    "camera_id": 2,
+    "open_time": "2025-08-05T20:51:00.000Z",
+    "close_time": "2025-08-05T20:54:27.000Z",
+    "amount": 251.32
+  },
+  {
+    "voucher_id": "VCH2025-000032",
+    "cashier": "Bob Smith",
+    "camera_id": 1,
+    "open_time": "2025-07-26T02:48:00.000Z",
+    "close_time": "2025-07-26T02:51:45.000Z",
+    "amount": 23.49
+  },
+  {
+    "voucher_id": "VCH2025-000033",
+    "cashier": "Alice Johnson",
+    "camera_id": 4,
+    "open_time": "2025-08-02T04:02:00.000Z",
+    "close_time": "2025-08-02T04:06:36.000Z",
+    "amount": 414.56
+  },
+  {
+    "voucher_id": "VCH2025-000034",
+    "cashier": "Frank Miller",
+    "camera_id": 3,
+    "open_time": "2025-07-22T13:40:00.000Z",
+    "close_time": "2025-07-22T13:41:24.000Z",
+    "amount": 201.67
+  },
+  {
+    "voucher_id": "VCH2025-000035",
+    "cashier": "David Wilson",
+    "camera_id": 1,
+    "open_time": "2025-07-17T18:34:00.000Z",
+    "close_time": "2025-07-17T18:36:55.000Z",
+    "amount": 473.91
+  },
+  {
+    "voucher_id": "VCH2025-000036",
+    "cashier": "Eva Brown",
+    "camera_id": 2,
+    "open_time": "2025-07-26T10:42:00.000Z",
+    "close_time": "2025-07-26T10:44:33.000Z",
+    "amount": 71.36
+  },
+  {
+    "voucher_id": "VCH2025-000037",
+    "cashier": "Eva Brown",
+    "camera_id": 2,
+    "open_time": "2025-08-04T07:42:00.000Z",
+    "close_time": "2025-08-04T07:46:13.000Z",
+    "amount": 280.01
+  },
+  {
+    "voucher_id": "VCH2025-000038",
+    "cashier": "Alice Johnson",
+    "camera_id": 4,
+    "open_time": "2025-08-02T10:01:00.000Z",
+    "close_time": "2025-08-02T10:04:08.000Z",
+    "amount": 190.2
+  },
+  {
+    "voucher_id": "VCH2025-000039",
+    "cashier": "Carol Davis",
+    "camera_id": 2,
+    "open_time": "2025-08-01T16:49:00.000Z",
+    "close_time": "2025-08-01T16:50:12.000Z",
+    "amount": 373.95
+  },
+  {
+    "voucher_id": "VCH2025-000040",
+    "cashier": "David Wilson",
+    "camera_id": 1,
+    "open_time": "2025-07-31T04:44:00.000Z",
+    "close_time": "2025-07-31T04:45:41.000Z",
+    "amount": 436.84
+  },
+  {
+    "voucher_id": "VCH2025-000041",
+    "cashier": "Bob Smith",
+    "camera_id": 2,
+    "open_time": "2025-08-12T09:48:00.000Z",
+    "close_time": "2025-08-12T09:48:45.000Z",
+    "amount": 461.57
+  },
+  {
+    "voucher_id": "VCH2025-000042",
+    "cashier": "Carol Davis",
+    "camera_id": 4,
+    "open_time": "2025-07-18T09:59:00.000Z",
+    "close_time": "2025-07-18T10:02:34.000Z",
+    "amount": 378.51
+  },
+  {
+    "voucher_id": "VCH2025-000043",
+    "cashier": "Eva Brown",
+    "camera_id": 5,
+    "open_time": "2025-07-21T12:37:00.000Z",
+    "close_time": "2025-07-21T12:37:53.000Z",
+    "amount": 384.83
+  },
+  {
+    "voucher_id": "VCH2025-000044",
+    "cashier": "Carol Davis",
+    "camera_id": 2,
+    "open_time": "2025-07-30T02:55:00.000Z",
+    "close_time": "2025-07-30T02:56:03.000Z",
+    "amount": 197.89
+  },
+  {
+    "voucher_id": "VCH2025-000045",
+    "cashier": "Carol Davis",
+    "camera_id": 5,
+    "open_time": "2025-07-24T03:46:00.000Z",
+    "close_time": "2025-07-24T03:49:33.000Z",
+    "amount": 497.09
+  },
+  {
+    "voucher_id": "VCH2025-000046",
+    "cashier": "Eva Brown",
+    "camera_id": 1,
+    "open_time": "2025-07-23T18:04:00.000Z",
+    "close_time": "2025-07-23T18:08:14.000Z",
+    "amount": 279.7
+  },
+  {
+    "voucher_id": "VCH2025-000047",
+    "cashier": "Eva Brown",
+    "camera_id": 2,
+    "open_time": "2025-07-29T00:49:00.000Z",
+    "close_time": "2025-07-29T00:52:13.000Z",
+    "amount": 67.39
+  },
+  {
+    "voucher_id": "VCH2025-000048",
+    "cashier": "Bob Smith",
+    "camera_id": 2,
+    "open_time": "2025-08-08T07:08:00.000Z",
+    "close_time": "2025-08-08T07:12:00.000Z",
+    "amount": 294.17
+  },
+  {
+    "voucher_id": "VCH2025-000049",
+    "cashier": "Carol Davis",
+    "camera_id": 5,
+    "open_time": "2025-07-17T23:04:00.000Z",
+    "close_time": "2025-07-17T23:08:01.000Z",
+    "amount": 79.16
+  },
+  {
+    "voucher_id": "VCH2025-000050",
+    "cashier": "David Wilson",
+    "camera_id": 5,
+    "open_time": "2025-07-28T13:25:00.000Z",
+    "close_time": "2025-07-28T13:26:01.000Z",
+    "amount": 322.21
+  },
+  {
+    "voucher_id": "VCH2025-000051",
+    "cashier": "David Wilson",
+    "camera_id": 2,
+    "open_time": "2025-08-09T19:20:00.000Z",
+    "close_time": "2025-08-09T19:21:40.000Z",
+    "amount": 476.48
+  },
+  {
+    "voucher_id": "VCH2025-000052",
+    "cashier": "Eva Brown",
+    "camera_id": 3,
+    "open_time": "2025-07-16T20:58:00.000Z",
+    "close_time": "2025-07-16T21:01:27.000Z",
+    "amount": 286.47
+  },
+  {
+    "voucher_id": "VCH2025-000053",
+    "cashier": "Frank Miller",
+    "camera_id": 1,
+    "open_time": "2025-07-24T22:48:00.000Z",
+    "close_time": "2025-07-24T22:51:41.000Z",
+    "amount": 36.87
+  },
+  {
+    "voucher_id": "VCH2025-000054",
+    "cashier": "David Wilson",
+    "camera_id": 3,
+    "open_time": "2025-07-28T04:57:00.000Z",
+    "close_time": "2025-07-28T05:00:11.000Z",
+    "amount": 38.3
+  },
+  {
+    "voucher_id": "VCH2025-000055",
+    "cashier": "Bob Smith",
+    "camera_id": 5,
+    "open_time": "2025-07-17T17:44:00.000Z",
+    "close_time": "2025-07-17T17:46:05.000Z",
+    "amount": 362.14
+  },
+  {
+    "voucher_id": "VCH2025-000056",
+    "cashier": "Carol Davis",
+    "camera_id": 2,
+    "open_time": "2025-07-21T21:34:00.000Z",
+    "close_time": "2025-07-21T21:35:14.000Z",
+    "amount": 219.98
+  },
+  {
+    "voucher_id": "VCH2025-000057",
+    "cashier": "Carol Davis",
+    "camera_id": 1,
+    "open_time": "2025-08-10T08:44:00.000Z",
+    "close_time": "2025-08-10T08:47:04.000Z",
+    "amount": 14.09
+  },
+  {
+    "voucher_id": "VCH2025-000058",
+    "cashier": "Bob Smith",
+    "camera_id": 3,
+    "open_time": "2025-07-29T22:08:00.000Z",
+    "close_time": "2025-07-29T22:09:40.000Z",
+    "amount": 195.88
+  },
+  {
+    "voucher_id": "VCH2025-000059",
+    "cashier": "Alice Johnson",
+    "camera_id": 5,
+    "open_time": "2025-08-13T13:14:00.000Z",
+    "close_time": "2025-08-13T13:15:07.000Z",
+    "amount": 372.94
+  },
+  {
+    "voucher_id": "VCH2025-000060",
+    "cashier": "Eva Brown",
+    "camera_id": 3,
+    "open_time": "2025-08-03T20:49:00.000Z",
+    "close_time": "2025-08-03T20:50:09.000Z",
+    "amount": 28.38
+  },
+  {
+    "voucher_id": "VCH2025-000061",
+    "cashier": "Frank Miller",
+    "camera_id": 4,
+    "open_time": "2025-08-10T23:13:00.000Z",
+    "close_time": "2025-08-10T23:15:26.000Z",
+    "amount": 432.6
+  },
+  {
+    "voucher_id": "VCH2025-000062",
+    "cashier": "Carol Davis",
+    "camera_id": 4,
+    "open_time": "2025-08-09T02:44:00.000Z",
+    "close_time": "2025-08-09T02:46:44.000Z",
+    "amount": 151.04
+  },
+  {
+    "voucher_id": "VCH2025-000063",
+    "cashier": "Frank Miller",
+    "camera_id": 5,
+    "open_time": "2025-07-24T00:29:00.000Z",
+    "close_time": "2025-07-24T00:30:03.000Z",
+    "amount": 313.32
+  },
+  {
+    "voucher_id": "VCH2025-000064",
+    "cashier": "Frank Miller",
+    "camera_id": 5,
+    "open_time": "2025-08-08T21:09:00.000Z",
+    "close_time": "2025-08-08T21:13:10.000Z",
+    "amount": 478.74
+  },
+  {
+    "voucher_id": "VCH2025-000065",
+    "cashier": "Bob Smith",
+    "camera_id": 4,
+    "open_time": "2025-08-14T05:49:00.000Z",
+    "close_time": "2025-08-14T05:49:47.000Z",
+    "amount": 377.72
+  },
+  {
+    "voucher_id": "VCH2025-000066",
+    "cashier": "David Wilson",
+    "camera_id": 5,
+    "open_time": "2025-07-22T10:15:00.000Z",
+    "close_time": "2025-07-22T10:16:56.000Z",
+    "amount": 391.13
+  },
+  {
+    "voucher_id": "VCH2025-000067",
+    "cashier": "Carol Davis",
+    "camera_id": 3,
+    "open_time": "2025-07-16T05:02:00.000Z",
+    "close_time": "2025-07-16T05:04:03.000Z",
+    "amount": 85.48
+  },
+  {
+    "voucher_id": "VCH2025-000068",
+    "cashier": "Bob Smith",
+    "camera_id": 4,
+    "open_time": "2025-08-02T07:10:00.000Z",
+    "close_time": "2025-08-02T07:14:34.000Z",
+    "amount": 34.38
+  },
+  {
+    "voucher_id": "VCH2025-000069",
+    "cashier": "David Wilson",
+    "camera_id": 1,
+    "open_time": "2025-08-07T03:12:00.000Z",
+    "close_time": "2025-08-07T03:13:47.000Z",
+    "amount": 39.67
+  },
+  {
+    "voucher_id": "VCH2025-000070",
+    "cashier": "Alice Johnson",
+    "camera_id": 4,
+    "open_time": "2025-07-30T02:38:00.000Z",
+    "close_time": "2025-07-30T02:39:34.000Z",
+    "amount": 77.05
+  },
+  {
+    "voucher_id": "VCH2025-000071",
+    "cashier": "Bob Smith",
+    "camera_id": 1,
+    "open_time": "2025-07-25T04:45:00.000Z",
+    "close_time": "2025-07-25T04:46:02.000Z",
+    "amount": 425.87
+  },
+  {
+    "voucher_id": "VCH2025-000072",
+    "cashier": "David Wilson",
+    "camera_id": 2,
+    "open_time": "2025-07-25T20:41:00.000Z",
+    "close_time": "2025-07-25T20:45:46.000Z",
+    "amount": 388.83
+  },
+  {
+    "voucher_id": "VCH2025-000073",
+    "cashier": "Frank Miller",
+    "camera_id": 5,
+    "open_time": "2025-08-04T16:21:00.000Z",
+    "close_time": "2025-08-04T16:23:56.000Z",
+    "amount": 199.58
+  },
+  {
+    "voucher_id": "VCH2025-000074",
+    "cashier": "David Wilson",
+    "camera_id": 2,
+    "open_time": "2025-07-23T21:44:00.000Z",
+    "close_time": "2025-07-23T21:48:48.000Z",
+    "amount": 379.17
+  },
+  {
+    "voucher_id": "VCH2025-000075",
+    "cashier": "Bob Smith",
+    "camera_id": 3,
+    "open_time": "2025-07-18T00:40:00.000Z",
+    "close_time": "2025-07-18T00:43:49.000Z",
+    "amount": 342.93
+  },
+  {
+    "voucher_id": "VCH2025-000076",
+    "cashier": "Eva Brown",
+    "camera_id": 2,
+    "open_time": "2025-07-17T16:10:00.000Z",
+    "close_time": "2025-07-17T16:11:37.000Z",
+    "amount": 280.64
+  },
+  {
+    "voucher_id": "VCH2025-000077",
+    "cashier": "Bob Smith",
+    "camera_id": 2,
+    "open_time": "2025-08-13T03:55:00.000Z",
+    "close_time": "2025-08-13T03:55:33.000Z",
+    "amount": 190.34
+  },
+  {
+    "voucher_id": "VCH2025-000078",
+    "cashier": "Eva Brown",
+    "camera_id": 4,
+    "open_time": "2025-07-30T05:33:00.000Z",
+    "close_time": "2025-07-30T05:36:08.000Z",
+    "amount": 407.86
+  },
+  {
+    "voucher_id": "VCH2025-000079",
+    "cashier": "Carol Davis",
+    "camera_id": 1,
+    "open_time": "2025-07-31T08:39:00.000Z",
+    "close_time": "2025-07-31T08:40:46.000Z",
+    "amount": 130.85
+  },
+  {
+    "voucher_id": "VCH2025-000080",
+    "cashier": "Alice Johnson",
+    "camera_id": 5,
+    "open_time": "2025-08-12T00:46:00.000Z",
+    "close_time": "2025-08-12T00:46:39.000Z",
+    "amount": 131.96
+  },
+  {
+    "voucher_id": "VCH2025-000081",
+    "cashier": "Eva Brown",
+    "camera_id": 4,
+    "open_time": "2025-07-23T07:17:00.000Z",
+    "close_time": "2025-07-23T07:21:27.000Z",
+    "amount": 96.22
+  },
+  {
+    "voucher_id": "VCH2025-000082",
+    "cashier": "Frank Miller",
+    "camera_id": 2,
+    "open_time": "2025-07-16T02:51:00.000Z",
+    "close_time": "2025-07-16T02:52:31.000Z",
+    "amount": 98.54
+  },
+  {
+    "voucher_id": "VCH2025-000083",
+    "cashier": "Carol Davis",
+    "camera_id": 1,
+    "open_time": "2025-08-13T22:16:00.000Z",
+    "close_time": "2025-08-13T22:19:46.000Z",
+    "amount": 20.55
+  },
+  {
+    "voucher_id": "VCH2025-000084",
+    "cashier": "Frank Miller",
+    "camera_id": 4,
+    "open_time": "2025-08-13T06:44:00.000Z",
+    "close_time": "2025-08-13T06:47:51.000Z",
+    "amount": 470.17
+  },
+  {
+    "voucher_id": "VCH2025-000085",
+    "cashier": "David Wilson",
+    "camera_id": 2,
+    "open_time": "2025-08-05T18:28:00.000Z",
+    "close_time": "2025-08-05T18:32:45.000Z",
+    "amount": 120.78
+  },
+  {
+    "voucher_id": "VCH2025-000086",
+    "cashier": "Alice Johnson",
+    "camera_id": 4,
+    "open_time": "2025-07-18T21:19:00.000Z",
+    "close_time": "2025-07-18T21:23:14.000Z",
+    "amount": 311.43
+  },
+  {
+    "voucher_id": "VCH2025-000087",
+    "cashier": "Eva Brown",
+    "camera_id": 2,
+    "open_time": "2025-07-25T22:15:00.000Z",
+    "close_time": "2025-07-25T22:16:31.000Z",
+    "amount": 51.83
+  },
+  {
+    "voucher_id": "VCH2025-000088",
+    "cashier": "Eva Brown",
+    "camera_id": 5,
+    "open_time": "2025-07-28T03:24:00.000Z",
+    "close_time": "2025-07-28T03:26:22.000Z",
+    "amount": 240.08
+  },
+  {
+    "voucher_id": "VCH2025-000089",
+    "cashier": "David Wilson",
+    "camera_id": 4,
+    "open_time": "2025-07-22T02:03:00.000Z",
+    "close_time": "2025-07-22T02:05:15.000Z",
+    "amount": 356.79
+  },
+  {
+    "voucher_id": "VCH2025-000090",
+    "cashier": "Alice Johnson",
+    "camera_id": 1,
+    "open_time": "2025-08-06T06:01:00.000Z",
+    "close_time": "2025-08-06T06:03:28.000Z",
+    "amount": 317.1
+  },
+  {
+    "voucher_id": "VCH2025-000091",
+    "cashier": "Carol Davis",
+    "camera_id": 1,
+    "open_time": "2025-07-23T10:43:00.000Z",
+    "close_time": "2025-07-23T10:44:50.000Z",
+    "amount": 342.08
+  },
+  {
+    "voucher_id": "VCH2025-000092",
+    "cashier": "David Wilson",
+    "camera_id": 3,
+    "open_time": "2025-08-05T16:30:00.000Z",
+    "close_time": "2025-08-05T16:31:38.000Z",
+    "amount": 176.84
+  },
+  {
+    "voucher_id": "VCH2025-000093",
+    "cashier": "Carol Davis",
+    "camera_id": 5,
+    "open_time": "2025-08-12T00:17:00.000Z",
+    "close_time": "2025-08-12T00:21:58.000Z",
+    "amount": 120.31
+  },
+  {
+    "voucher_id": "VCH2025-000094",
+    "cashier": "Carol Davis",
+    "camera_id": 3,
+    "open_time": "2025-07-28T13:55:00.000Z",
+    "close_time": "2025-07-28T13:56:57.000Z",
+    "amount": 53.3
+  },
+  {
+    "voucher_id": "VCH2025-000095",
+    "cashier": "Frank Miller",
+    "camera_id": 4,
+    "open_time": "2025-07-29T04:19:00.000Z",
+    "close_time": "2025-07-29T04:19:57.000Z",
+    "amount": 5.11
+  },
+  {
+    "voucher_id": "VCH2025-000096",
+    "cashier": "Bob Smith",
+    "camera_id": 4,
+    "open_time": "2025-08-03T16:14:00.000Z",
+    "close_time": "2025-08-03T16:16:03.000Z",
+    "amount": 438.56
+  },
+  {
+    "voucher_id": "VCH2025-000097",
+    "cashier": "Frank Miller",
+    "camera_id": 1,
+    "open_time": "2025-08-10T17:41:00.000Z",
+    "close_time": "2025-08-10T17:43:25.000Z",
+    "amount": 311.85
+  },
+  {
+    "voucher_id": "VCH2025-000098",
+    "cashier": "Eva Brown",
+    "camera_id": 1,
+    "open_time": "2025-08-11T03:07:00.000Z",
+    "close_time": "2025-08-11T03:08:08.000Z",
+    "amount": 162.04
+  },
+  {
+    "voucher_id": "VCH2025-000099",
+    "cashier": "Eva Brown",
+    "camera_id": 4,
+    "open_time": "2025-07-25T23:05:00.000Z",
+    "close_time": "2025-07-25T23:07:53.000Z",
+    "amount": 183.28
+  },
+  {
+    "voucher_id": "VCH2025-000100",
+    "cashier": "Frank Miller",
+    "camera_id": 5,
+    "open_time": "2025-07-31T03:07:00.000Z",
+    "close_time": "2025-07-31T03:08:23.000Z",
+    "amount": 341.29
+  }
+]

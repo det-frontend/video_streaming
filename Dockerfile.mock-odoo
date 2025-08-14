@@ -1,0 +1,16 @@
+FROM node:20-alpine
+
+WORKDIR /app
+
+# Copy mock-odoo files
+COPY apps/mock-odoo/package*.json ./
+RUN npm ci --only=production
+
+COPY apps/mock-odoo/ ./
+
+# Generate seed data
+RUN node seed.js
+
+EXPOSE 4001
+
+CMD ["npm", "start"]

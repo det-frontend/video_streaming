@@ -1,0 +1,45 @@
+version: '3.8'
+
+services:
+  web:
+    build: .
+    ports:
+      - "3000:3000"
+    environment:
+      - NODE_ENV=development
+      - VIDEO_MODE=ffmpeg
+      - HLS_TEMP_DIR=/tmp/hls
+      - NVR_STORAGE_PATH=/mnt/nvr
+      - ODOO_BASE_URL=http://mock-odoo:4001
+      - DATABASE_URL=file:./dev.db
+    volumes:
+      - ./data/hls:/tmp/hls
+      - ./data/nvr:/mnt/nvr:ro
+    depends_on:
+      - mock-odoo
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:3000/api/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+
+  mock-odoo:
+    build:
+      context: .
+      dockerfile: Dockerfile.mock-odoo
+    ports:
+      - "4001:4001"
+    environment:
+      - NODE_ENV=development
+      - ODOO_API_KEY=dev-key-12345
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:4001/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+
+volumes:
+  hls_data:
+  nvr_data:
