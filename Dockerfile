@@ -8,11 +8,9 @@ WORKDIR /app
 
 # Copy package files
 COPY package*.json ./
-COPY apps/mock-odoo/package*.json ./apps/mock-odoo/
 
 # Install dependencies
 RUN npm ci --only=production
-RUN cd apps/mock-odoo && npm ci --only=production
 
 # Copy application code
 COPY . .
@@ -24,7 +22,7 @@ RUN npm run build
 RUN mkdir -p /tmp/hls && chmod 755 /tmp/hls
 
 # Expose ports
-EXPOSE 3000 4001
+EXPOSE 3000
 
 # Health check
 HEALTHCHECK --interval=30s --timeout=3s --start-period=5s --retries=3 \

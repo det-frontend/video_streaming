@@ -1,6 +1,6 @@
 import jwt from "jsonwebtoken";
-import bcrypt from "bcryptjs";
 import { NextRequest } from "next/server";
+import { OdooUser, odooAuthService } from "./odoo-auth";
 
 export interface User {
   id: string;
@@ -14,58 +14,44 @@ export interface JWTPayload extends User {
   exp: number;
 }
 
-const JWT_SECRET = process.env.AUTH_SECRET || "fallback-secret";
-const JWT_EXPIRES = (process.env.AUTH_JWT_EXPIRES || "1d") as string;
-
-// Mock users for development
-const MOCK_USERS: Array<User & { password: string }> = [
-  {
-    id: "1",
-    email: "admin@example.com",
-    name: "Admin User",
-    role: "admin",
-    password: "$2a$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi", // password
-  },
-  {
-    id: "2",
-    email: "manager@example.com",
-    name: "Manager User",
-    role: "manager",
-    password: "$2a$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi", // password
-  },
-  {
-    id: "3",
-    email: "viewer@example.com",
-    name: "Viewer User",
-    role: "viewer",
-    password: "$2a$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi", // password
-  },
-];
+// For backward compatibility, we'll keep the old User interface
+// but internally use OdooUser
 
 export async function authenticateUser(
   email: string,
   password: string
 ): Promise<User | null> {
-  const user = MOCK_USERS.find((u) => u.email === email);
-  if (!user) return null;
+  // This function is now deprecated, use odooAuthService.authenticateUser instead
+  const authResult = await odooAuthService.authenticateUser(email, password);
 
-  const isValid = await bcrypt.compare(password, user.password);
-  if (!isValid) return null;
+  if (authResult.success && authResult.user) {
+    return {
+      id: authResult.user.id,
+      email: authResult.user.email,
+      name: authResult.user.name,
+      role: authResult.user.role,
+    };
+  }
 
-  const { password: _, ...userWithoutPassword } = user;
-  return userWithoutPassword;
+  return null;
 }
 
 export function generateToken(user: User): string {
-  return jwt.sign(user, JWT_SECRET as string, { expiresIn: JWT_EXPIRES });
+  return odooAuthService.generateToken(user as OdooUser);
 }
 
 export function verifyToken(token: string): JWTPayload | null {
-  try {
-    return jwt.verify(token, JWT_SECRET as string) as JWTPayload;
-  } catch {
-    return null;
-  }
+  const odooUser = odooAuthService.verifyToken(token);
+  if (!odooUser) return null;
+
+  return {
+    id: odooUser.id,
+    email: odooUser.email,
+    name: odooUser.name,
+    role: odooUser.role,
+    iat: 0, // JWT library will handle this
+    exp: 0, // JWT library will handle this
+  };
 }
 
 export function extractTokenFromRequest(request: NextRequest): string | null {
@@ -91,4 +77,15 @@ export function canViewVideo(role: string): boolean {
 
 export function isAdmin(role: string): boolean {
   return role === "admin";
+}
+
+// New function to get Odoo session ID from request
+export function getOdooSessionFromRequest(request: NextRequest): string | null {
+  const sessionCookie = request.cookies.get("odoo-session");
+  return sessionCookie?.value || null;
+}
+
+// New function to validate Odoo session
+export async function validateOdooSession(sessionId: string): Promise<boolean> {
+  return await odooAuthService.validateSession(sessionId);
 }

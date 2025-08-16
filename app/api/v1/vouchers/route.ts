@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { z } from "zod";
-import { getUserFromRequest } from "@/lib/auth";
-import { odooClient } from "@/lib/odoo";
+import { sessionManager } from "@/lib/session-manager";
+import { OdooClient } from "@/lib/odoo";
 import { rateLimiter } from "@/lib/rate-limiter";
 
 const VoucherFiltersSchema = z.object({
@@ -30,69 +30,91 @@ const VoucherFiltersSchema = z.object({
     .nullable()
     .optional()
     .transform((val) => (val ? parseInt(val) : undefined)),
+  config_ids: z
+    .string()
+    .nullable()
+    .optional()
+    .transform((val) => (val ? JSON.parse(val) : undefined)),
+  session_ids: z
+    .string()
+    .nullable()
+    .optional()
+    .transform((val) => (val ? JSON.parse(val) : undefined)),
   page: z.string().transform((val) => parseInt(val) || 1),
   page_size: z.string().transform((val) => Math.min(parseInt(val) || 20, 100)),
 });
 
 export async function GET(request: NextRequest) {
   try {
-    // Check authentication
-    const user = getUserFromRequest(request);
-
-    if (!user) {
+    // Get user session
+    const userSession = sessionManager.getUserSession(request);
+    if (!userSession) {
       return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
     }
 
-    // Rate limiting
-    const rateLimitKey = `vouchers:${user.id}`;
-    const rateLimit = await rateLimiter.checkLimit(rateLimitKey);
-    if (!rateLimit.allowed) {
+    console.log("🔐 Authenticated user:", userSession.name);
+
+    // Parse query parameters
+    const { searchParams } = new URL(request.url);
+    const filters = VoucherFiltersSchema.parse({
+      search: searchParams.get("search"),
+      date_from: searchParams.get("date_from"),
+      date_to: searchParams.get("date_to"),
+      cashier: searchParams.get("cashier"),
+      camera_id: searchParams.get("camera_id"),
+      page: searchParams.get("page") || "1",
+      page_size: searchParams.get("page_size") || "20",
+      config_ids: searchParams.get("config_ids"),
+      session_ids: searchParams.get("session_ids"),
+    });
+
+    // Transform date parameters for Odoo API
+    const odooFilters = {
+      ...filters,
+      date_start: filters.date_from
+        ? `${filters.date_from} 00:00:00`
+        : undefined,
+      date_stop: filters.date_to ? `${filters.date_to} 23:59:59` : undefined,
+    };
+
+    console.log("🔍 Fetching vouchers with filters:", odooFilters);
+
+    // Initialize Odoo client
+    const odooClient = new OdooClient();
+
+    // Get Odoo session ID from user session
+    const odooSessionId = sessionManager.getOdooSessionId(request);
+
+    if (odooSessionId) {
+      console.log("🔐 Using authenticated user's Odoo session");
+      odooClient.setSessionId(odooSessionId);
+    } else {
+      console.log("❌ No Odoo session found - user must be authenticated");
       return NextResponse.json(
-        { error: "Rate limit exceeded" },
-        {
-          status: 429,
-          headers: {
-            "X-RateLimit-Limit": "10",
-            "X-RateLimit-Remaining": "0",
-            "X-RateLimit-Reset": new Date(rateLimit.resetTime).toISOString(),
-          },
-        }
+        { error: "Authentication required. Please log in first." },
+        { status: 401 }
       );
     }
 
-    // Parse query parameters
-    const url = new URL(request.url);
-    const filters = VoucherFiltersSchema.parse({
-      search: url.searchParams.get("search"),
-      date_from: url.searchParams.get("date_from"),
-      date_to: url.searchParams.get("date_to"),
-      cashier: url.searchParams.get("cashier"),
-      camera_id: url.searchParams.get("camera_id"),
-      page: url.searchParams.get("page"),
-      page_size: url.searchParams.get("page_size"),
-    });
+    // Fetch vouchers from Odoo with proper authentication
+    const vouchersResponse = await odooClient.getVouchers(odooFilters);
 
-    // Fetch vouchers from Odoo
-    const vouchers = await odooClient.getVouchers(filters);
-
-    return NextResponse.json(vouchers, {
-      headers: {
-        "X-RateLimit-Limit": "10",
-        "X-RateLimit-Remaining": rateLimit.remaining.toString(),
-        "X-RateLimit-Reset": new Date(rateLimit.resetTime).toISOString(),
-      },
-    });
+    console.log(
+      `✅ Returning ${vouchersResponse.items.length} vouchers (page ${vouchersResponse.page})`
+    );
+    return NextResponse.json(vouchersResponse);
   } catch (error) {
     if (error instanceof z.ZodError) {
+      console.error("❌ Validation error:", error.errors);
       return NextResponse.json(
-        { error: "Invalid query parameters", details: error.errors },
+        { error: "Invalid parameters", details: error.errors },
         { status: 400 }
       );
     }
 
-    console.error("Error fetching vouchers:", error);
+    console.error("❌ Error fetching vouchers:", error);
     return NextResponse.json(
-      { error: "Internal server error" },
+      { error: "Failed to fetch vouchers" },
       { status: 500 }
     );
   }

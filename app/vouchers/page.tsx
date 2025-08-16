@@ -24,8 +24,8 @@ export default function VouchersPage() {
   const [error, setError] = useState("");
   const [filters, setFilters] = useState({
     search: "",
-    date_from: "",
-    date_to: "",
+    date_from: new Date().toISOString().split('T')[0], // Today's date
+    date_to: new Date().toISOString().split('T')[0],   // Today's date
     cashier: "",
     camera_id: "",
   });

@@ -4,13 +4,12 @@ A production-ready Next.js 14 application that allows authorized users to search
 
 ## Features
 
-- 🔐 **Role-based Authentication** - Admin, Manager, and Viewer roles with different permissions
-- 🎥 **HLS Video Streaming** - Browser-based video playback with HLS.js
-- 🔍 **Advanced Search & Filtering** - Search by voucher ID, date range, cashier, camera
-- 📱 **Responsive Design** - Works on desktop, tablet, and mobile devices
-- ⚡ **Real-time Video Generation** - On-demand HLS generation with FFmpeg
-- 🛡️ **Security Features** - Rate limiting, input validation, audit logging
-- 🐳 **Docker Support** - Complete containerization with docker-compose
+- **Authentication**: Odoo server integration with role-based access
+- **Voucher Management**: View and search POS vouchers with filtering
+- **CCTV Integration**: HLS video streaming with NVR support
+- **Real-time Data**: Live POS data from Odoo server
+- **Responsive UI**: Modern interface with Tailwind CSS
+- **Security**: JWT authentication with secure session management
 
 ## Tech Stack
 
@@ -31,6 +30,7 @@ A production-ready Next.js 14 application that allows authorized users to search
 ### Option 1: Docker Compose (Recommended)
 
 1. **Clone and setup**:
+
    ```bash
    git clone <repository-url>
    cd voucher-cctv-app
@@ -38,39 +38,55 @@ A production-ready Next.js 14 application that allows authorized users to search
    ```
 
 2. **Start services**:
+
    ```bash
    docker-compose up -d
    ```
 
 3. **Access the application**:
    - Web App: http://localhost:3000
-   - Mock Odoo API: http://localhost:4001
 
 ### Option 2: Local Development
 
 1. **Install dependencies**:
+
    ```bash
    npm install
-   cd apps/mock-odoo && npm install && cd ../..
    ```
 
-2. **Generate seed data**:
+2. **Configure Odoo connection**:
+   Create a `.env.local` file with your Odoo server credentials:
+
    ```bash
-   npm run seed
+   ODOO_BASE_URL=http://192.168.1.196:8069
+   ODOO_DATABASE=odoo_db
+   ODOO_USERNAME=your_odoo_username
+   ODOO_PASSWORD=your_odoo_password
    ```
 
-3. **Start development servers**:
+3. **Start development server**:
    ```bash
    npm run dev
    ```
 
+## Odoo Integration
+
+This application integrates with a real Odoo server for authentication and POS data:
+
+- **Authentication**: Uses Odoo's session-based authentication system
+- **User Management**: User roles determined by Odoo user groups
+- **POS Data**: Fetches real POS orders and converts them to vouchers
+- **Session Management**: Maintains Odoo sessions for API calls
+
+### Odoo Server Requirements
+
+- Odoo 16+ with POS module enabled
+- User accounts with appropriate permissions
+- Network access from the application server
+
 ## Demo Accounts
 
-| Role    | Email                 | Password |
-|---------|----------------------|----------|
-| Admin   | admin@example.com    | password |
-| Manager | manager@example.com  | password |
-| Viewer  | viewer@example.com   | password |
+The application now uses real Odoo user accounts. Please use your Odoo server credentials to log in.
 
 > **Note**: Only Admin and Manager roles can view CCTV footage. Viewers can only see voucher metadata.
 
@@ -99,11 +115,13 @@ HLS_CLEANUP_TTL_MINUTES=15
 ## API Endpoints
 
 ### Authentication
+
 - `POST /api/auth/login` - User login
 - `POST /api/auth/logout` - User logout
 - `GET /api/auth/me` - Get current user
 
 ### Vouchers
+
 - `GET /api/v1/vouchers` - List vouchers with filtering
 - `GET /api/v1/vouchers/[id]` - Get voucher details
 - `GET /api/v1/vouchers/[id]/play.m3u8` - HLS playlist
@@ -111,18 +129,21 @@ HLS_CLEANUP_TTL_MINUTES=15
 - `GET /api/v1/vouchers/[id]/download.mp4` - Download MP4 (planned)
 
 ### System
+
 - `GET /api/health` - Health check
 - `GET /api/config` - Public configuration
 
 ## Video Processing Modes
 
 ### FFmpeg Mode (Default)
+
 - Generates HLS streams on-demand using FFmpeg
 - Creates test pattern videos for demonstration
 - Automatic cleanup of temporary files
 - Suitable for development and testing
 
 ### Proxy Mode (Production)
+
 - Integrates with NVR HTTP APIs
 - Proxies and transmuxes existing video streams
 - Requires NVR-specific implementation
@@ -141,6 +162,7 @@ HLS_CLEANUP_TTL_MINUTES=15
 ## Development
 
 ### Running Tests
+
 ```bash
 npm test              # Unit tests
 npm run test:e2e      # End-to-end tests
@@ -148,12 +170,14 @@ npm run type-check    # TypeScript checking
 ```
 
 ### Code Quality
+
 ```bash
 npm run lint          # ESLint
 npm run format        # Prettier
 ```
 
 ### Mock Data
+
 ```bash
 npm run seed          # Regenerate mock voucher data
 ```
@@ -161,6 +185,7 @@ npm run seed          # Regenerate mock voucher data
 ## Production Deployment
 
 ### Docker Production Build
+
 ```bash
 # Build production image
 docker build -t voucher-cctv:latest .
@@ -175,6 +200,7 @@ docker run -d \
 ```
 
 ### Environment Setup
+
 1. Set strong `AUTH_SECRET` and `NEXTAUTH_SECRET`
 2. Configure production database (PostgreSQL recommended)
 3. Set up NVR integration (proxy mode)
@@ -200,17 +226,20 @@ To add support for your NVR system:
 ## Monitoring & Observability
 
 ### Health Checks
+
 - Application: `GET /api/health`
 - Docker: Built-in healthcheck
 - Services: Odoo and NVR connectivity
 
 ### Logging
+
 - Structured JSON logs
 - Request/response logging
 - Video access audit trail
 - Error tracking and reporting
 
 ### Metrics (Planned)
+
 - Active video streams
 - FFmpeg processing time
 - API response times
@@ -236,6 +265,7 @@ To add support for your NVR system:
    - Review rate limiting settings
 
 ### Debug Mode
+
 ```bash
 # Enable debug logging
 NODE_ENV=development npm run dev
@@ -260,6 +290,7 @@ This project is licensed under the MIT License - see the LICENSE file for detail
 ## Support
 
 For support and questions:
+
 - Check the troubleshooting section
 - Review the API documentation
 - Open an issue on GitHub

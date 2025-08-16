@@ -1,74 +1,137 @@
-# Network Access Setup Guide
+# Network Setup Guide
 
-## Making the Video Streaming App Accessible from Other Devices
+This guide explains the network configuration for the video streaming application.
 
-### Step 1: Find Your Computer's IP Address
+## Network Architecture
 
-**On Windows:**
-
-```bash
-ipconfig
+```
+Internet → Router → Application Server → Odoo Server
+                    ↓
+                NVR System
 ```
 
-Look for "IPv4 Address" under your active network adapter (usually starts with 192.168.x.x or 10.x.x.x)
+## Port Configuration
 
-**On macOS/Linux:**
+### Application Server
+
+- **Web Application**: `0.0.0.0:3000`
+- **Health Check**: `http://[YOUR_IP]:3000/api/health`
+
+### External Services
+
+- **Odoo Server**: `192.168.1.196:8069`
+- **NVR System**: `192.168.1.10:80` (or your NVR IP)
+
+## Network Requirements
+
+### Outbound Connections
+
+The application server needs to connect to:
+
+- **Odoo Server**: For authentication and POS data
+- **NVR System**: For video streams (if using proxy mode)
+
+### Inbound Connections
+
+The application server accepts connections on:
+
+- **Port 3000**: Web application and API
+
+## Firewall Configuration
+
+### Application Server Firewall
 
 ```bash
-ifconfig
-# or
-ip addr show
+# Allow inbound HTTP traffic
+sudo ufw allow 3000/tcp
+
+# Allow outbound connections to Odoo
+sudo ufw allow out 8069/tcp
+
+# Allow outbound connections to NVR
+sudo ufw allow out 80/tcp
 ```
 
-### Step 2: Start the Development Server
+### Router Configuration
+
+- Forward port 3000 to your application server
+- Ensure Odoo server (192.168.1.196) is accessible
+- Configure NVR system access if needed
+
+## DNS Configuration
+
+### Local Development
+
+- **Application**: `http://localhost:3000`
+- **Odoo Server**: `http://192.168.1.196:8069`
+
+### Production
+
+- **Application**: `https://your-domain.com`
+- **Odoo Server**: `https://odoo.your-domain.com`
+
+## Security Considerations
+
+### Network Security
+
+- Use HTTPS for all external connections
+- Implement proper firewall rules
+- Monitor network traffic
+- Use VPN for secure connections
+
+### Access Control
+
+- Restrict access to application server
+- Use strong authentication
+- Monitor login attempts
+- Implement rate limiting
+
+## Troubleshooting
+
+### Connection Issues
+
+1. **Check Odoo Server Connectivity**
+
+   ```bash
+   curl -I http://192.168.1.196:8069
+   ```
+
+2. **Check NVR Connectivity**
+
+   ```bash
+   curl -I http://192.168.1.10
+   ```
+
+3. **Check Application Health**
+   ```bash
+   curl -I http://localhost:3000/api/health
+   ```
+
+### Network Diagnostics
 
 ```bash
-npm run dev
+# Test connectivity
+ping 192.168.1.196
+
+# Check port accessibility
+telnet 192.168.1.196 8069
+
+# Monitor network traffic
+tcpdump -i any port 3000
 ```
 
-This will start both:
+## Performance Optimization
 
-- Next.js web app on `0.0.0.0:3000`
-- Mock Odoo server on `0.0.0.0:4001`
+### Network Optimization
 
-### Step 3: Access from Other Devices
+- Use local network for Odoo and NVR connections
+- Implement connection pooling
+- Monitor bandwidth usage
+- Optimize video streaming settings
 
-Replace `[YOUR_IP]` with your actual IP address:
+### Load Balancing
 
-- **Web Application**: `http://[YOUR_IP]:3000`
-- **Mock Odoo API**: `http://[YOUR_IP]:4001`
-
-### Step 4: Configure Environment Variables (Optional)
-
-If you need to customize the Odoo server URL, create a `.env.local` file:
-
-```bash
-# .env.local
-ODOO_BASE_URL=http://[YOUR_IP]:4001
-ODOO_API_KEY=dev-key
-```
-
-### Troubleshooting
-
-1. **Firewall Issues**: Make sure Windows Firewall allows connections on ports 3000 and 4001
-2. **Network Issues**: Ensure both devices are on the same network
-3. **Port Conflicts**: If ports are in use, modify the scripts in package.json
-
-### Security Note
-
-⚠️ **Warning**: This configuration makes your development server accessible to anyone on your local network. Only use this for development and testing on trusted networks.
-
-### Example Usage
-
-If your IP is `192.168.1.100`:
-
-- Web app: `http://192.168.1.100:3000`
-- API: `http://192.168.1.100:4001`
-
-### Demo Accounts
-
-Use these accounts to test the application:
-
-- Admin: `admin@example.com` / `password`
-- Manager: `manager@example.com` / `password`
-- Viewer: `viewer@example.com` / `password`
+- Consider load balancer for high traffic
+- Implement health checks
+- Monitor server resources
+- Plan for scalability
