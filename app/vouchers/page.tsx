@@ -1,31 +1,24 @@
 "use client";
 
 import { useState, useEffect } from "react";
-import { useRouter } from "next/navigation";
 import { Search, Filter, Calendar, User, Camera, LogOut } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { VoucherTable } from "@/components/VoucherTable";
+import { ProtectedRoute } from "@/components/ProtectedRoute";
+import { useAuth } from "@/hooks/useAuth";
 import type { Voucher } from "@/lib/odoo";
 
-interface User {
-  id: string;
-  email: string;
-  name: string;
-  role: string;
-}
-
-export default function VouchersPage() {
+function VouchersPageContent() {
   const [vouchers, setVouchers] = useState<Voucher[]>([]);
-  const [user, setUser] = useState<User | null>(null);
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState("");
   const [filters, setFilters] = useState({
     search: "",
-    date_from: new Date().toISOString().split('T')[0], // Today's date
-    date_to: new Date().toISOString().split('T')[0],   // Today's date
+    date_from: new Date().toISOString().split("T")[0], // Today's date
+    date_to: new Date().toISOString().split("T")[0], // Today's date
     cashier: "",
     camera_id: "",
   });
@@ -34,11 +27,7 @@ export default function VouchersPage() {
     page_size: 20,
     total: 0,
   });
-  const router = useRouter();
-
-  useEffect(() => {
-    checkAuth();
-  }, []);
+  const { user, logout } = useAuth();
 
   useEffect(() => {
     if (user) {
@@ -51,25 +40,6 @@ export default function VouchersPage() {
       fetchVouchers();
     }
   }, [filters, pagination.page]);
-
-  const checkAuth = async () => {
-    try {
-      const response = await fetch("/api/auth/me", {
-        credentials: "include",
-      });
-
-      if (response.ok) {
-        const userData = await response.json();
-        setUser(userData);
-      } else {
-        console.log("Auth failed, redirecting to login");
-        router.push("/login");
-      }
-    } catch (error) {
-      console.log("Auth error, redirecting to login");
-      router.push("/login");
-    }
-  };
 
   const fetchVouchers = async () => {
     setIsLoading(true);
@@ -110,27 +80,10 @@ export default function VouchersPage() {
   };
 
   const handleLogout = async () => {
-    try {
-      await fetch("/api/auth/logout", {
-        method: "POST",
-        credentials: "include",
-      });
-    } finally {
-      document.cookie =
-        "auth-token=; path=/; expires=Thu, 01 Jan 1970 00:00:01 GMT";
-      router.push("/login");
-    }
+    await logout();
   };
 
   const totalPages = Math.ceil(pagination.total / pagination.page_size);
-
-  if (!user) {
-    return (
-      <div className="min-h-screen flex items-center justify-center">
-        <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-primary"></div>
-      </div>
-    );
-  }
 
   return (
     <div className="min-h-screen bg-gray-50">
@@ -146,7 +99,7 @@ export default function VouchersPage() {
             </div>
             <div className="flex items-center space-x-4">
               <span className="text-sm text-gray-600">
-                Welcome, {user.name} ({user.role})
+                Welcome, {user?.name} ({user?.role})
               </span>
               <Button variant="outline" size="sm" onClick={handleLogout}>
                 <LogOut className="w-4 h-4 mr-1" />
@@ -274,7 +227,7 @@ export default function VouchersPage() {
               </div>
             ) : (
               <>
-                <VoucherTable vouchers={vouchers} userRole={user.role} />
+                <VoucherTable vouchers={vouchers} userRole={user?.role || ""} />
 
                 {/* Pagination */}
                 {totalPages > 1 && (
@@ -316,5 +269,13 @@ export default function VouchersPage() {
         </Card>
       </main>
     </div>
+  );
+}
+
+export default function VouchersPage() {
+  return (
+    <ProtectedRoute>
+      <VouchersPageContent />
+    </ProtectedRoute>
   );
 }

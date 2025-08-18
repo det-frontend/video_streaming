@@ -1,5 +1,8 @@
 {
+  "/page": "app/page.js",
   "/login/page": "app/login/page.js",
+  "/voucher/[id]/page": "app/voucher/[id]/page.js",
   "/vouchers/page": "app/vouchers/page.js",
-  "/voucher/[id]/page": "app/voucher/[id]/page.js"
+  "/api/auth/me/route": "app/api/auth/me/route.js",
+  "/api/v1/vouchers/route": "app/api/v1/vouchers/route.js"
 }
